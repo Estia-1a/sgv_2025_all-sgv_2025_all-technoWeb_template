@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Cours - Mudel</title>
+    <link rel="stylesheet" href="styles/Page_Cours.css">
+    </head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="media/pictures/logo.svg" alt="Logo Mudel">
+                <span>Mudel</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="progression.html">Progression</a></li>
+                <li><a href="cours.html" class="active-link">Cours</a></li>
+                <li><a href="cours_plus.html">Cours +</a></li>
+                <li><a href="boutique.html">Boutique</a></li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-info">
+                    <button class="profile-avatar">👤</button>
+                    <span>Nom Prénom</span>
+                </div>
+                <button class="icon-btn">🔔 Notification</button>
+                <button class="icon-btn">💬 Messages</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="sub-nav-container">
+        <nav class="sub-nav">
+            <a href="index.html">Accueil</a>
+            <span class="separator">|</span>
+            <a href="cours.html" class="active">Cours</a>
+        </nav>
+    </div>
+
+<main class="container">
+
+    <section class="cours-header">
+        <h2>Cours</h2>
+        <div class="controls-bar">
+            <div class="search-box">
+                <input type="text" placeholder="search" class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <button class="sort-btn">
+                <span class="sort-icon">⇅</span>
+                Trier
+            </button>
+        </div>
+    </section>
+
+    <section class="favorite-courses">
+        <h3>
+            Favoris <span class="check-icon">✔</span>
+        </h3>
+        
+        <div class="courses-grid">
+            
+            <a href="cours/maths.html" class="course-card favorite">
+                <h4>Maths</h4>
+                <span class="favorite-checkbox checked">✔</span>
+            </a>
+
+            <a href="cours/physiques.html" class="course-card favorite">
+                <h4>Physiques</h4>
+                <span class="favorite-checkbox checked">✔</span>
+            </a>
+
+            <a href="cours/anglais.html" class="course-card favorite">
+                <h4>Anglais</h4>
+                <span class="favorite-checkbox checked">✔</span>
+            </a>
+            
+            <a href="cours/espagnol.html" class="course-card">
+                <h4>Espagnol</h4>
+                <span class="favorite-checkbox unchecked">☐</span>
+            </a>
+
+            <a href="cours/electronique.html" class="course-card">
+                <h4>Électronique</h4>
+                <span class="favorite-checkbox unchecked">☐</span>
+            </a>
+            
+            </div>
+    </section>
+
+</main>
+    
+</body>
+</html>
