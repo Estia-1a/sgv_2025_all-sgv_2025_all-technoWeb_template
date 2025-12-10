@@ -1,14 +1,92 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Les légumes et fruits de Bidart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f2f2f2;
+        }
 
-    <link rel="stylesheet" href="styles/desktop.css" media="screen and (min-width: 768px)"> 
-    <link rel="stylesheet" href="styles/mobile.css" media="screen and (max-width: 767px)"> 
-    <title>Document</title>
+        h1 {
+            margin-top: 20px;
+        }
+
+        .circle-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 150px; /* espace équilibré entre les deux cercles */
+            margin-top: 20px;
+        }
+
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* positionner le texte en bas */
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            text-shadow: 1px 1px 3px black; /* pour que le texte soit lisible */
+            padding-bottom: 10px;
+        }
+
+        /* Cercle des légumes avec nouvelle image en background */
+        .circle.legumes {
+            background-image: url("https://th.bing.com/th/id/OIP.I9_Oybk2oU3XY6LVQh4r7wHaEo?w=274&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3");
+        }
+
+        /* Cercle des fruits avec image en background */
+        .circle.fruits {
+            background-image: url("https://th.bing.com/th/id/OIP.74L1tQJeO5RJeCqyLFyWPAHaFb?w=203&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3");
+        }
+
+        .text-box {
+            width: 80%;
+            background-color: white;
+            border: 2px solid black;
+            margin-top: 40px;
+            padding: 20px;
+            line-height: 1.6;
+        }
+    </style>
 </head>
 <body>
-    
+    <h1>Les légumes et fruits de Bidart</h1>
+
+    <div class="circle-container">
+        <div class="circle legumes">
+            Légumes
+        </div>
+        <div class="circle fruits">
+            Fruits
+        </div>
+    </div>
+
+    <div class="text-box">
+        Au cœur du Pays Basque, notre exploitation maraîchère familiale cultive les terres fertiles de Bidart depuis plusieurs générations.<br><br>
+        Entre océan et collines, nous bénéficions d'un climat privilégié qui donne à nos fruits et légumes des saveurs authentiques.<br><br>
+        Sur nos parcelles, nous cultivons une grande diversité de produits au rythme des saisons : tomates, courgettes, haricots verts, salades fraîches et légumes savoureux. Chaque récolte est effectuée à maturité pour vous garantir une qualité optimale.<br><br>
+        Notre approche repose sur le respect de la terre et des cycles naturels. Nous privilégions des méthodes de culture raisonnée afin de proposer des produits sains, goûteux et respectueux de l'environnement.<br><br>
+        En circuit court, nous vous offrons des produits fraîchement récoltés, cueillis le matin même. Cette proximité nous permet de partager notre passion et de vous faire découvrir les véritables saveurs du terroir basque.<br><br>
+        Venez goûter aux fruits de notre travail et de notre terre !
+    </div>
+
 </body>
 </html>
