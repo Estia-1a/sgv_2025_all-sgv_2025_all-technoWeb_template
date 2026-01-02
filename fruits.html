@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marché de Bidart - Fruits</title>
+    <style>
+        :root {
+            --vert-premium: #108a00;
+            --shadow: 0 10px 25px rgba(0,0,0,.08);
+            --radius: 14px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        /* --- STYLE DU POP-UP FAVORIS --- */
+        .fav-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 10000;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+        }
+
+        .fav-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        /* --- HEADER --- */
+        .search-section {
+            display: flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 20px;
+        }
+
+        .top-left { display: flex; gap: 10px; align-items: center; }
+        .bouton { text-decoration: none; color: var(--vert-premium); font-weight: 600; padding: 8px 12px; white-space: nowrap; border-radius: 8px; transition: background 0.2s; }
+        .bouton:hover { background: #f0f7ef; }
+        
+        .search-bar { flex: 1; display: flex; align-items: center; background: #f1f1f1; padding: 8px 18px; border-radius: 999px; }
+        .search-bar input { border: none; outline: none; background: transparent; width: 100%; padding: 0 10px; font-size: 15px; }
+
+        /* --- GRILLE --- */
+        .product-grid {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        /* --- CARTE PRODUIT --- */
+        .product-card {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            height: 180px; 
+            overflow: hidden;
+            border: 1px solid #eee;
+            position: relative;
+        }
+
+        .product-card img { width: 135px; height: 100%; object-fit: contain; background: #fafafa; padding: 10px; }
+        .product-info { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-info h3 { margin: 0; font-size: 1.1rem; color: var(--vert-premium); }
+        .product-info p { margin: 4px 0; color: #d00000; font-weight: bold; }
+
+        .controls { display: flex; align-items: center; gap: 8px; }
+        .kg-input { width: 45px; border: 1px solid #ddd; border-radius: 6px; text-align: center; }
+        .stepper { display: flex; flex-direction: column; cursor: pointer; font-size: 10px; color: #888; }
+        .add-to-cart { background: #0070f3; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+        /* --- LE CŒUR --- */
+        .favorite-icon {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            color: #ccc; 
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 10;
+            background: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+
+        .favorite-icon.active {
+            color: #ff4d8d;
+            transform: scale(1.2);
+        }
+
+        /* --- MINI PANIER --- */
+        .mini-cart {
+            position: fixed; top: 80px; right: 16px; width: 340px;
+            background: #fff; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            z-index: 9999; display: none; opacity: 0; transition: all 0.3s;
+            border: 1px solid #eee;
+        }
+        .mini-cart.show { display: block; opacity: 1; }
+        .mini-cart__header { display: flex; justify-content: space-between; padding: 15px; border-bottom: 1px solid #eee; font-weight: bold; }
+        .mini-cart__body { display: flex; gap: 15px; padding: 15px; align-items: center; position: relative; }
+        .mini-cart__image { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+        .mini-cart__trash { border: none; background: none; cursor: pointer; font-size: 18px; margin-left: auto;}
+        .btn-primary { background: var(--vert-premium); color: white; text-decoration: none; padding: 12px; display: block; text-align: center; border-radius: 8px; margin: 15px; font-weight: bold; }
+        .mini-cart__subtotal { display: flex; justify-content: space-between; padding: 0 15px; font-weight: bold;}
+
+        .bouton.badge { position: relative; }
+        .bouton.badge::after {
+            content: attr(data-count);
+            position: absolute; top: -5px; right: -5px;
+            background: #ff3b30; color: white; border-radius: 50%; width: 20px; height: 20px;
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="favToast" class="fav-toast"></div>
+
+    <header class="search-section">
+        <nav class="top-left">
+            <a href="index.html" class="bouton">Accueil</a>
+            <a href="Légumes.html" class="bouton">Légumes</a>
+            <a href="Favoris.html" class="bouton" style="color: #ff4d8d;">Favoris ♥</a>
+        </nav>
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Rechercher des produits frais...">
+            <span>🎤</span>
+        </div>
+        <nav class="top-right">
+            <a href="panier.html" class="bouton">Panier</a>
+        </nav>
+    </header>
+
+    <main class="product-grid">
+        <div class="product-card">
+            <img src="https://www.lanutrition.fr/sites/default/files/ressources/abricots_fond_blanc.jpg" alt="Abricot">
+            <div class="product-info">
+                <h3>Abricot bio de Bidart</h3>
+                <p>à 3,20€ le kilo</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Kg
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://www.jaimefruitsetlegumes.ca/wp-content/uploads/2019/10/cerises-scaled-e1647012719735-700x700.jpg" alt="Cerise">
+            <div class="product-info">
+                <h3>Cerise bio de Bidart</h3>
+                <p>à 8,20€ le kilo</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Kg
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://www.jaimefruitsetlegumes.ca/wp-content/uploads/2019/09/Fraise-700x700.png" alt="Fraise">
+            <div class="product-info">
+                <h3>Fraise bio de Bidart</h3>
+                <p>à 4,55€ le kilo</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Kg
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://lh6.googleusercontent.com/proxy/iPCi-8Liv2_utnL-28oSwEzlDxy4khvq5N5ntd8P8lbn6zLQFirXFQ8r_UaDrZgFEfntHdF3PoV4TfPD3f0G_h1EpbqYn0Ag-eI-ZzvrwZuP9LK911DS7USzkqhY-wYKCOs_5fMZ3LLw7aVi8lDfMV4En5k" alt="Mirabelle">
+            <div class="product-info">
+                <h3>Mirabelle bio de Bidart</h3>
+                <p>à 2,55€ le kilo</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Kg
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://produits.bienmanger.com/34887-0w470h470_Pommes_Royal_Gala_France_Bio.jpg" alt="Pomme">
+            <div class="product-info">
+                <h3>Pomme gala bio de Bidart</h3>
+                <p>à 2,20€ le kilo</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Kg
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://locavor.fr/data/produits/2/31178/31178-pomme-granny-smith-1.jpg" alt="Pomme">
+            <div class="product-info">
+                <h3>Pomme granny smith bio</h3>
+                <p>à 2,80€ le kilo</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Kg
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://www.fruits-vaud-geneve.ch/kcfinder/upload/images/fruits/prunes%20et%20%20pruneaux.png" alt="Pruneau">
+            <div class="product-info">
+                <h3>Pruneau bio de Bidart</h3>
+                <p>à 3,10€ le kilo</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Kg
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://www.specialfruit.com/fr/thumbnail/productThumbBig/product-1730466170/framboises.jpeg" alt="Pruneau">
+            <div class="product-info">
+                <h3>Framboises bio de Bidart</h3>
+                <p>à 4,10€ le kilo</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Kg
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+        <div class="product-card">
+            <img src="https://jardinsdevartan.com/wp-content/uploads/2016/03/melon-charentais-jardins-de-vartan.jpg" alt="Pruneau">
+            <div class="product-info">
+                <h3>Melon bio de Bidart</h3>
+                <p>à 3,60€ la pièce</p>
+                <div class="controls">
+                    <input type="number" value="0" min="0" class="kg-input"> Pièce
+                    <div class="stepper"><span class="step-up">▲</span><span class="step-down">▼</span></div>
+                </div>
+                <button class="add-to-cart">Ajouter au panier</button>
+            </div>
+            <span class="favorite-icon">♥</span>
+        </div>
+    </main>
+    
+    <script>
+        // --- FONCTIONS UTILITAIRES ---
+        function showFavoritePopup(message) {
+            const toast = document.getElementById('favToast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+
+        function parsePrice(text) {
+            const match = text.match(/(\d+[.,]\d+)/);
+            return match ? parseFloat(match[1].replace(',', '.')) : 0;
+        }
+
+        function getCart() { return JSON.parse(localStorage.getItem('cart') || '[]'); }
+        function setCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
+        
+        // NOUVEAU : Fonctions pour les favoris
+        function getFavorites() { return JSON.parse(localStorage.getItem('favorites') || '[]'); }
+        function setFavorites(favs) { localStorage.setItem('favorites', JSON.stringify(favs)); }
+
+        function formatEuro(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+
+        function updateCartBadge() {
+            const cart = getCart();
+            const count = cart.reduce((sum, i) => sum + i.qty, 0);
+            const link = document.querySelector('a[href="panier.html"]');
+            if (link) {
+                link.classList.toggle('badge', count > 0);
+                link.setAttribute('data-count', count);
+            }
+        }
+
+        function showMiniCart(item) {
+            const mini = document.getElementById('miniCart');
+            const cart = getCart();
+            const count = cart.reduce((sum, i) => sum + i.qty, 0);
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            mini.querySelector('.mini-cart__count').textContent = `${count} article${count>1?'s':''}`;
+            mini.querySelector('.mini-cart__image').src = item.image;
+            mini.querySelector('.mini-cart__title').textContent = item.name;
+            mini.querySelector('.mini-cart__price').textContent = formatEuro(item.price);
+            mini.querySelector('.mini-cart__qty').textContent = `Qté : ${item.qty}`;
+            mini.querySelector('.mini-cart__sum').textContent = formatEuro(total);
+
+            mini.style.display = 'block';
+            setTimeout(() => mini.classList.add('show'), 10);
+            
+            mini.querySelector('.mini-cart__trash').onclick = () => {
+                let c = getCart().filter(i => i.id !== item.id);
+                setCart(c);
+                updateCartBadge();
+                hideMiniCart();
+            };
+        }
+
+        function hideMiniCart() {
+            const mini = document.getElementById('miniCart');
+            mini.classList.remove('show');
+            setTimeout(() => mini.style.display = 'none', 300);
+        }
+
+        // --- INITIALISATION DES PRODUITS ---
+        document.querySelectorAll('.product-card').forEach(card => {
+            const qtyInput = card.querySelector('.kg-input');
+            const favBtn = card.querySelector('.favorite-icon');
+            const name = card.querySelector('h3').textContent;
+            const priceText = card.querySelector('p').textContent;
+            const image = card.querySelector('img').src;
+            const id = name.toLowerCase().replace(/\s+/g, '-');
+
+            // Vérifier si déjà en favoris au chargement
+            let currentFavs = getFavorites();
+            if (currentFavs.some(f => f.id === id)) {
+                favBtn.classList.add('active');
+            }
+
+            // GESTION CLIC CŒUR
+            favBtn.onclick = function() {
+                let favorites = getFavorites();
+                const index = favorites.findIndex(f => f.id === id);
+
+                if (index > -1) {
+                    favorites.splice(index, 1);
+                    this.classList.remove('active');
+                    showFavoritePopup("Article retiré des favoris");
+                } else {
+                    favorites.push({ id, name, price: priceText, image });
+                    this.classList.add('active');
+                    showFavoritePopup("Article ajouté aux favoris");
+                }
+                setFavorites(favorites);
+            };
+
+            card.querySelector('.step-up').onclick = () => qtyInput.value = (+qtyInput.value || 0) + 1;
+            card.querySelector('.step-down').onclick = () => qtyInput.value = Math.max(0, (+qtyInput.value || 0) - 1);
+
+            card.querySelector('.add-to-cart').onclick = () => {
+                const qty = parseFloat(qtyInput.value);
+                if (qty <= 0) return;
+
+                const priceValue = parsePrice(priceText);
+                let cart = getCart();
+                let existing = cart.find(i => i.id === id);
+                if (existing) existing.qty += qty; else cart.push({ id, name, price: priceValue, qty, image });
+
+                setCart(cart);
+                updateCartBadge();
+                showMiniCart({ id, name, price: priceValue, qty, image });
+            };
+        });
+
+        document.addEventListener('DOMContentLoaded', updateCartBadge);
+    </script>
+</body>
+</html>
