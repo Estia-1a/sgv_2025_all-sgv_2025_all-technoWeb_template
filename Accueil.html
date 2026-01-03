@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - School Portal</title>
+    <link rel="stylesheet" href="styles/mobile.css" media="screen and (max-width: 767px)">
+    <link rel="stylesheet" href="styles/desktop.css" media="screen and (min-width: 768px)">
+</head>
+
+<body>
+    <header>
+  <div class="header-logos">
+    <img src="media/pictures/Logo-School-Portal.jpg" alt="Logo School Portal" width="150" height="150">
+    <img src="media/pictures/Logoestia.png" alt="Logo Estia" width="170" height="150">
+  </div>
+  <h1 class="header-title">Bienvenue sur le site d'Éducation School Portal</h1>
+  <div class="search-bar">
+    <input type="search" placeholder="Rechercher">
+  </div>
+</header>
+
+    <nav>
+        <a href="cours.html">Accéder aux cours</a>
+        <a href="chat.html">Chat étudiants</a>
+        <a href="abonnement.html">Gestion d'abonnement</a>
+        <a href="connexion.html">Se déconnecter</a>
+    </nav>
+
+    <main>
+        <section class="courses-preview">
+            <h2>Cours disponibles</h2>
+
+            <div class="course-row">
+                <div class="course-info-left">
+                    <a href="cours-maths.html">
+                        <img src="media/pictures/photo-maths.jpg" alt="Cours de mathématiques" width="200" height="100">
+                        <h3>Mathématiques</h3>
+                    </a>
+                </div>
+                <div class="course-info-right">
+                    <p>Analyse – fonctions, dérivées et intégrales. Idéal pour réviser les bases.</p>
+                </div>
+                <div class="progress-card">
+                <p>Mathématiques</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%"></div>
+                </div>
+                <span>40 % complété</span>
+                </div>
+            </div>
+
+            <div class="course-row">
+                <div class="course-info-left">
+                    <a href="cours-physique.html">
+                        <img src="media/pictures/image-physique.jpg" alt="Cours de physique" width="200" height="100">
+                        <h3>Physique</h3>
+                    </a>
+                </div>
+                <div class="course-info-right">
+                    <p>Mécanique, énergie, électricité et ondes avec exercices corrigés.</p>
+                </div>
+                <div class="progress-card">
+                <p>Physique</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 83%"></div>
+                </div>
+                <span>83 % complété</span>
+                </div>
+            </div>
+
+            <div class="course-row">
+                <div class="course-info-left">
+                    <a href="cours-mecanique.html">
+                        <img src="media/pictures/image-mécanique.jpg" alt="Cours de mécanique" width="200" height="100">
+                        <h3>Mécanique</h3>
+                    </a>
+                </div>
+            </div>
+                <div class="course-info-right">
+                    <p>Statique, cinématique et dynamique appliquées à l’ingénierie.</p>
+                </div>
+                <div class="progress-card">
+                <p>Mécanique</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 37%"></div>
+                </div>
+                <span>37 % complété</span>
+            </div>
+        </section>
+
+        <aside class="chat-sidebar">
+            <h3>Discussion</h3>
+
+            <a class="chat-tab" href="https://teams.microsoft.com" target="_blank">Teams</a>
+            <a class="chat-tab" href="https://outlook.live.com" target="_blank">Outlook</a>
+
+            <div class="notifications-group">
+                <div class="notification-card">
+                    <div class="notification-title">Nouveau message de Mme Martin</div>
+                    <div class="notification-time">il y a 2 min</div>
+                    <div class="notification-content">Votre devoir de mathématiques a été corrigé. Consultez vos résultats dans la section Cours.</div>
+                </div>
+                <div class="notification-card">
+                    <div class="notification-title">Annonce - Maintenance</div>
+                    <div class="notification-time">il y a 1h</div>
+                    <div class="notification-content">Le portail sera en maintenance ce soir de 22h à 23h. Merci de votre compréhension.</div>
+                </div>
+                <div class="notification-card">
+                    <div class="notification-title">Nouveau cours disponible</div>
+                    <div class="notification-time">hier</div>
+                    <div class="notification-content">Un nouveau module d’informatique est disponible : “Introduction à Python”.</div>
+                </div>
+            </div>
+        </aside>
+    </main>
+</body>
+</html>
