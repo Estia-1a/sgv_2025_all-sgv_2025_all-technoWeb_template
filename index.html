@@ -2,13 +2,104 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="styles/desktop.css" media="screen and (min-width: 768px)"> 
-    <link rel="stylesheet" href="styles/mobile.css" media="screen and (max-width: 767px)"> 
-    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <title>Projet Dev Web</title>
 </head>
+
 <body>
+
+    <script> 
+        document.addEventListener("DOMContentLoaded", 
+        function () 
+        { const lien = document.getElementById("toggle-avis"); 
+        const bloc = document.getElementById("avis-supplementaires"); 
+        lien.addEventListener("click", function (e) { e.preventDefault(); if (bloc.style.display === "none") { bloc.style.display = "block"; lien.textContent = "Voir moins d'avis"; } else { bloc.style.display = "none"; lien.textContent = "Voir plus d'avis"; } }); }); 
+    </script>
+
+    <header class="header-icons">
+        <img src="maison.png" alt="Accueil" width="40">
+        <img src="panier.png" alt="Panier" width="40">
+    </header>  
     
+    <div class="page-film">
+    
+        <!-- COLONNE GAUCHE -->
+        <div class="film-left"> 
+            <p class="categorie-film">CATÉGORIE : FILM</p> 
+            <img src="affiche-du-film.webp" alt="affiche du film">
+            <a href="https://www.youtube.com/watch?v=d9MyW72ELq0" class="btn-bande-annonce" target="_blank"> 
+                Voir la bande d'annonce </a> 
+        </div>
+    
+        <!-- COLONNE CENTRALE -->
+        <main class="film-center">
+    
+            <h1>Avatar: La voie de l'eau</h1>
+            <p> Jake Sully et Neytiri sont devenus parents. L'intrigue se déroule une dizaine d'années après les événements racontés dans le long-métrage originel. Leur vie idyllique, proche de la nature, est menacée lorsque la Resources Development Administration, dangereuse organisation non-gouvernementale, est de retour sur Pandora. Contraints de quitter leur habitat naturel, Jake et sa famille se rendent sur les récifs, où ils pensent trouver asile. Mais ils tombent sur un clan, les Metkayina, aux mœurs différentes des leurs.... </p>
+            <p>Réalisé par : 
+                <a href="https://fr.wikipedia.org/wiki/James_Cameron" class="lien-realisateur" target="_blank"> James Cameron </a> 
+            </p>
+            <p>Date de sortie : Octobre 2022</p>
+    
+            <h2>Avis</h2>
+            <p>user.name@html1 ★★★★☆</p>
+            <p>Avatar: La Voie de l'eau est un film aux images superbes et touchantes, idéal pour un public familial, mais peut sembler trop contemplatif pour ceux qui préfèrent l'action intense.</p>
+    
+            <p><a href="#" id="toggle-avis">Voir plus d'avis</a></p>
+    
+            <div id="avis-supplementaires" style="display: none;">
+                <p>user.name@html2 ★★★★★</p>
+                <p>Vraiment un super film!</p>
+                <p>user.name@html3 ★★★☆☆</p>
+                <p>Très beau film!</p>
+                <p>user.name@html4 ★★☆☆☆</p>
+                <p>Un peu long mais bon film</p>
+            </div>
+    
+            <button>Louer</button>
+            <button>Commander</button>   
+    
+        </main>
+    
+        <!-- COLONNE DROITE -->
+        <div class="film-right">
+            <h2>Vous pourriez aimer</h2>
+    
+            <div class="suggestion-item">
+                <img src="Interstellar.webp" alt="Interstellar" height="70">
+                <div class="suggestion-info">
+                    <h3>Interstellar</h3>
+                    <a href="https://fr.wikipedia.org/wiki/Interstellar" target="_blank">
+                        Voir le résumé
+                    </a>
+                    <p class="note-film">★★☆☆☆</p>
+                </div>
+            </div>
+            
+            <div class="suggestion-item">
+                <img src="dune.webp" alt="Dune" height="70">
+                <div class="suggestion-info">
+                    <h3>Dune</h3>
+                    <a href="https://fr.wikipedia.org/wiki/Dune_(film,_2021)" target="_blank">
+                        Voir le résumé
+                    </a>
+                    <p class="note-film">★★★☆☆</p>
+                </div>
+            </div>
+            
+            <div class="suggestion-item">
+                <img src="Inception.webp" alt="Inception" height="70">
+                <div class="suggestion-info">
+                    <h3>Inception</h3>
+                    <a href="https://fr.wikipedia.org/wiki/Inception" target="_blank">
+                        Voir le résumé
+                    </a>
+                    <p class="note-film">★★★★☆</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
+
 </html>
+    
