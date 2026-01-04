@@ -1,14 +1,189 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="styles/desktop.css" media="screen and (min-width: 768px)"> 
-    <link rel="stylesheet" href="styles/mobile.css" media="screen and (max-width: 767px)"> 
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Éducation pour Tous - Bidart</title>
+
+  <link rel="stylesheet" href="styles/desktop.css">
+  <link rel="stylesheet" href="styles/mobile.css" media="screen and (max-width: 767px)"> 
+  <link rel="stylesheet" href="styles/calendar.css">
+   
 </head>
 <body>
+<header>
+    <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Logo Éducation" class="logo" style="height: 50px; width: auto;">
     
+    <h1>Éducation pour Tous - Bidart</h1>
+    <div class="compte" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+    <span>Mon compte</span>
+    <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="User" style="height: 30px; width: 30px;">
+</div>
+  </header>
+
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#" class="active">Accéder aux cours</a>
+    <a href="#">Personnaliser</a>
+    <a href="#">Chat</a>
+    <a href="#">Abonnement</a>
+  </nav>
+
+<div class="searchbar">
+    
+    <div class="last-course-info">
+      <strong>Dernier cours accédé :</strong> 
+      <a href="encours.html">Mathématiques</a>
+    </div>
+
+    <div class="search-wrapper">
+      <input type="text" placeholder="Rechercher un cours...">
+      <img src="https://cdn-icons-png.flaticon.com/512/622/622669.png" alt="Loupe" class="search-icon">
+    </div>
+    
+  </div>
+
+  <div class="container">
+    <div class="grid">
+<div class="card">
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWF0aGVtYXRpY3N8ZW58MHx8MHx8fDA%3D" alt="Cours de mathématiques, formules au tableau noir">
+        <div class="progress"><div class="fill"></div></div>
+        <a href="encours.html">Mathématiques</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHBoeXNpY3N8ZW58MHx8MHx8fDA%3D" alt="Cours de physique, pendule de Newton">
+        <div class="progress"><div class="fill" style="width:70%"></div></div>
+        <a href="encours.html">Physique</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Ym9va3N8ZW58MHx8MHx8fDA%3D" alt="Cours d'anglais, pile de livres">
+        <div class="progress"><div class="fill" style="width:20%"></div></div>
+        <a href="encours.html">Anglais</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aGlzdG9yeXxlbnwwfHwwfHx8MA%3D%3D" alt="Cours d'histoire, objets anciens">
+        <div class="progress"><div class="fill" style="width:90%"></div></div>
+        <a href="encours.html">Histoire</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z2ZW9ncmFwaHl8ZW58MHx8MHx8fDA%3D" alt="Cours de géographie, globe terrestre sur une carte">
+        <div class="progress"><div class="fill" style="width:50%"></div></div>
+        <a href="encours.html">Géographie</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29kaW5nfGVufDB8fDB8fHww" alt="Cours d'informatique, code de programmation sur écran">
+        <div class="progress"><div class="fill" style="width:10%"></div></div>
+        <a href="encours.html">Informatique</a>
+      </div>
+      <div class="card">
+       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_the_Basque_Country.svg/640px-Flag_of_the_Basque_Country.svg.png" alt="Drapeau Basque">
+        <div class="progress"><div class="fill" style="width:60%"></div></div>
+        <a href="encours.html">Euskara</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=500&auto=format&fit=crop&q=60" alt="Espagne">
+        <div class="progress"><div class="fill" style="width:30%"></div></div>
+        <a href="encours.html">Espagnol</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=500&auto=format&fit=crop&q=60" alt="Biologie Plante">
+        <div class="progress"><div class="fill" style="width:85%"></div></div>
+        <a href="encours.html">SVT</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1535905557558-afc4877a26fc?w=500&auto=format&fit=crop&q=60" alt="Statue Philosophie">
+        <div class="progress"><div class="fill" style="width:15%"></div></div>
+        <a href="encours.html">Philosophie</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=500&auto=format&fit=crop&q=60" alt="Économie Finance">
+        <div class="progress"><div class="fill" style="width:45%"></div></div>
+        <a href="encours.html">Économie (SES)</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&auto=format&fit=crop&q=60" alt="Peinture Art">
+        <div class="progress"><div class="fill" style="width:95%"></div></div>
+        <a href="encours.html">Arts Plastiques</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=500&auto=format&fit=crop&q=60" alt="Musique Instruments">
+        <div class="progress"><div class="fill" style="width:50%"></div></div>
+        <a href="encours.html">Musique</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=500&auto=format&fit=crop&q=60" alt="Surf Océan">
+        <div class="progress"><div class="fill" style="width:100%"></div></div>
+        <a href="encours.html">Surf & Océan</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&auto=format&fit=crop&q=60" alt="Gastronomie Cuisine">
+        <div class="progress"><div class="fill" style="width:25%"></div></div>
+        <a href="encours.html">Gastronomie</a>
+      </div>
+    </div>
+
+    <div class="calendar">
+  <div class="calendar-header">
+    Novembre 2025
+  </div>
+  
+  <div class="calendar-week-days">
+    <div>Lun</div>
+    <div>Mar</div>
+    <div>Mer</div>
+    <div>Jeu</div>
+    <div>Ven</div>
+    <div>Sam</div>
+    <div>Dim</div>
+  </div>
+
+  <div class="calendar-days">
+    <div class="day empty"></div>
+    <div class="day empty"></div>
+    <div class="day empty"></div>
+    <div class="day empty"></div>
+    <div class="day empty"></div>
+
+    <div class="day">1</div>
+    <div class="day">2</div>
+    <div class="day">3</div>
+    <div class="day">4</div>
+    <div class="day">5</div>
+    <div class="day">6</div>
+    <div class="day">7</div>
+    <div class="day">8</div>
+    <div class="day">9</div>
+    <div class="day">10</div>
+    <div class="day">11</div>
+    <div class="day">12</div>
+    <div class="day">13</div>
+    <div class="day">14</div>
+    <div class="day today">15</div> 
+    <div class="day">16</div>
+    <div class="day">17</div>
+    <div class="day">18</div>
+    <div class="day">19</div>
+    <div class="day">20</div>
+    <div class="day">21</div>
+    <div class="day">22</div>
+    <div class="day">23</div>
+    <div class="day">24</div>
+    <div class="day">25</div>
+    <div class="day">26</div>
+    <div class="day">27</div>
+    <div class="day">28</div>
+    <div class="day">29</div>
+    <div class="day">30</div>
+    </div>
+  </div>
 </body>
 </html>
